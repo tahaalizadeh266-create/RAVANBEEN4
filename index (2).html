@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <meta name="description" content="روان‌بین؛ سامانه خودشناسی و خودارزیابی شخصیت و نشانه‌های اضطراب.">
+    <meta name="theme-color" content="#0A0E1A">
+    <meta name="color-scheme" content="dark light">
+    <meta name="application-name" content="روان‌بین">
+    <meta name="mobile-web-app-capable" content="yes">
+    <title>روان‌بین | سامانه خودشناسی</title>
+    <!-- فونت‌های سیستمی برای اجرای مستقل از اینترنت -->
+    <style>
+        :root {
+            --bg: #0A0E1A;
+            --surface: #131A2E;
+            --surface2: #1A2338;
+            --surface3: #243049;
+            --primary: #8B7FF0;
+            --primary-hover: #A094FF;
+            --gold: #F5C842;
+            --gold-light: #FFD970;
+            --text: #F0F3FF;
+            --text-strong: #FFFFFF;
+            --muted: #98A2C0;
+            --border: #2D3A5C;
+            --success: #3DD68C;
+            --warning: #F5A623;
+            --danger: #FF5C75;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Tahoma, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0F0A28 0%, #0A1840 50%, #14100A 100%);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            font-size: 14px; /* کوچک‌تر کردن فونت پایه */
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 800px;
+            min-height: 100vh;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            padding: 12px; /* کاهش پدینگ */
+        }
+
+        .card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 15px; /* کاهش پدینگ */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            width: 100%;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1, h2, h3 { color: var(--gold); margin-bottom: 5px; }
+        h2 { font-size: 1.2rem; }
+        h3 { font-size: 1rem; }
+        p { color: var(--muted); line-height: 1.6; margin-bottom: 10px; font-size: 0.85rem; }
+
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 0.85rem; }
+        .form-control {
+            width: 100%; padding: 10px; background-color: var(--surface2);
+            border: 1px solid var(--border); border-radius: 8px;
+            color: var(--text); font-size: 0.9rem; outline: none; transition: 0.3s;
+        }
+        .form-control:focus { border-color: var(--primary); }
+
+        .btn {
+            display: inline-block; width: 100%; padding: 10px;
+            border: none; border-radius: 8px; font-size: 0.9rem;
+            font-weight: bold; cursor: pointer; transition: 0.3s;
+            text-align: center; margin-bottom: 8px;
+        }
+        .btn-gold { background-color: var(--gold); color: #000; }
+        .btn-gold:active { background-color: var(--gold-light); }
+        .btn-primary { background-color: var(--primary); color: #fff; }
+        .btn-primary:active { background-color: var(--primary-hover); }
+        .btn-ghost { background-color: transparent; border: 1px solid var(--border); color: var(--text); }
+        .btn-ghost:active { background-color: var(--surface2); }
+        .btn-danger { background-color: transparent; border: 1px solid var(--danger); color: var(--danger); }
+        .btn-danger:active { background-color: rgba(255, 92, 117, 0.1); }
+
+        .grid-cards { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 15px; }
+        @media (min-width: 600px) { .grid-cards { grid-template-columns: 1fr 1fr; } }
+
+        .test-card {
+            background-color: var(--surface); border: 1px solid var(--border);
+            border-radius: 12px; padding: 15px; cursor: pointer; transition: 0.3s; position: relative; overflow: hidden;
+        }
+        .test-card:active { transform: scale(0.98); }
+        .test-card .number { font-size: 2rem; font-weight: bold; color: var(--gold); opacity: 0.2; position: absolute; left: 10px; top: 5px; }
+        .test-card h3 { margin-bottom: 3px; font-size: 1rem; }
+        .test-card .english { font-size: 0.7rem; color: var(--primary); margin-bottom: 8px; }
+        .test-card p { font-size: 0.8rem; margin-bottom: 0; }
+
+        .progress-container { width: 100%; height: 8px; background-color: var(--surface3); border-radius: 4px; margin: 10px 0; overflow: hidden; }
+        .progress-bar { height: 100%; background-color: var(--gold); width: 0%; transition: width 0.3s ease; }
+
+        .option-label {
+            display: flex; align-items: center; padding: 10px;
+            background-color: var(--surface2); border: 1px solid var(--border);
+            border-radius: 8px; margin-bottom: 8px; cursor: pointer; transition: 0.2s;
+        }
+        .option-label:active { background-color: var(--surface3); }
+        .option-label input[type="radio"] { margin-left: 10px; accent-color: var(--gold); width: 18px; height: 18px; }
+        .option-label span { flex: 1; font-size: 0.9rem; }
+
+        .result-bar-container { display: flex; align-items: center; margin-bottom: 10px; }
+        .result-bar-label { width: 90px; font-size: 0.8rem; text-align: left; }
+        .result-bar-bg { flex: 1; height: 16px; background-color: var(--surface3); border-radius: 8px; overflow: hidden; margin: 0 8px; direction: ltr; }
+        .result-bar-fill { height: 100%; background-color: var(--gold); border-radius: 8px; width: 0%; transition: width 1s ease; }
+        .result-bar-value { width: 40px; font-size: 0.8rem; font-weight: bold; color: var(--gold); direction: ltr; }
+
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+        .header h2 { margin: 0; font-size: 1.1rem; }
+        .header .subtitle { font-size: 0.75rem; color: var(--muted); }
+
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.85); display: flex; justify-content: center; align-items: center;
+            z-index: 1000; padding: 15px;
+        }
+        .modal-content {
+            background: var(--surface); border: 1px solid var(--border);
+            border-radius: 12px; padding: 20px; width: 100%; max-width: 400px;
+            max-height: 85vh; overflow-y: auto; animation: fadeIn 0.3s ease;
+        }
+        .hidden { display: none !important; }
+
+        /* دکمه‌های منوی اصلی */
+        .main-menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        .main-menu-grid .btn { margin-bottom: 0; padding: 8px; font-size: 0.8rem; }
+
+
+        :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+        button, input, label { touch-action: manipulation; }
+        .app-container {
+            padding-top: max(12px, env(safe-area-inset-top));
+            padding-bottom: max(12px, env(safe-area-inset-bottom));
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* تم روشن */
+        body.light-theme {
+            --bg: #EEF2FB;
+            --surface: #FFFFFF;
+            --surface2: #F5F7FE;
+            --surface3: #E5EAF7;
+            --primary: #6C5CE7;
+            --primary-hover: #8179FF;
+            --gold: #C79A0F;
+            --gold-light: #E0B428;
+            --text: #1A1F36;
+            --text-strong: #0D1024;
+            --muted: #5F6B8A;
+            --border: #CCD5E8;
+            --success: #1A9B5B;
+            --warning: #B87800;
+            --danger: #D93650;
+            background: linear-gradient(135deg, #E0DDFA 0%, #D4E4FA 50%, #FAF0D4 100%);
+        }
+    </style>
+</head>
+<body data-app-version="1.0.0-rc3">
+
+<div class="app-container" id="app">
+    <!-- محتوای صفحات به صورت داینامیک توسط JS اضافه می‌شود -->
+</div>
+
+<script>
+    // ==========================================
+    // داده‌های چندزبانه
+    // ==========================================
+    const TRANSLATIONS = {
+        fa: {
+            loginTitle: "روان بین",
+            loginSubtitle: "ابزار خودارزیابی و آگاهی عمومی",
+            firstName: "نام",
+            lastName: "نام خانوادگی",
+            phone: "شماره تلفن همراه",
+            loginBtn: "ورود به سامانه ←",
+            loginNote: "اطلاعات و پاسخ‌های شما فقط در حافظه محلی همین دستگاه ذخیره می‌شوند؛ این فضا رمزنگاری‌شده نیست.",
+            privacyConsent: "سیاست حریم خصوصی را خوانده‌ام و با ذخیره‌سازی محلی اطلاعات موافقم.",
+            privacyButton: "مطالعه سیاست حریم خصوصی",
+            privacyTitle: "سیاست حریم خصوصی روان‌بین",
+            deleteAllData: "حذف تمام اطلاعات من",
+            deleteAllConfirm: "تمام اطلاعات حساب، شماره تلفن، پاسخ‌ها و نتایج ذخیره‌شده از این دستگاه حذف شوند؟ این کار برگشت‌پذیر نیست.",
+            dataDeleted: "اطلاعات محلی برنامه حذف شد.",
+            resultDisclaimer: "این درصد فقط نسبت امتیاز پاسخ‌های شما به حداکثر امتیاز ممکن است؛ ابزار تشخیصی یا آزمون روان‌سنجی اعتبارسنجی‌شده نیست.",
+            privacyBody: "روان‌بین نام، نام خانوادگی، شماره همراه، پاسخ‌ها و نتایج ارزیابی را برای اجرای قابلیت‌های برنامه در حافظه محلی همین دستگاه ذخیره می‌کند. نسخه فعلی این اطلاعات را به سرور ارسال نمی‌کند و از ابزار تحلیل یا تبلیغات استفاده نمی‌کند. داده‌های محلی به‌صورت رمزنگاری‌شده ذخیره نمی‌شوند و ممکن است برای افرادی که به دستگاه یا نسخه پشتیبان آن دسترسی دارند قابل مشاهده باشند. با انتخاب «حذف تمام اطلاعات من» در تنظیمات، داده‌های برنامه از حافظه محلی حذف می‌شوند. اشتراک‌گذاری از طریق قابلیت دعوت فقط پیوند عمومی برنامه را در اختیار برنامه اشتراک‌گذاری دستگاه قرار می‌دهد؛ اطلاعات آزمون یا حساب ارسال نمی‌شود. آزمون‌ها صرفاً خودارزیابی غیرتشخیصی هستند و اعتبار روان‌سنجی آن‌ها در این نسخه اثبات نشده است.",
+            welcome: "سلام",
+            welcomeSub: "به سامانه حرفه‌ای خودشناسی خوش آمدید.",
+            test1Title: "خودشناسی و شخصیت",
+            test1Desc: "بررسی پنج بُعد اصلی شخصیت و ارائه پروفایل فردی.",
+            test2Title: "خودارزیابی نشانه‌های اضطراب",
+            test2Desc: "بررسی شدت نشانه‌های مرتبط با نگرانی، تنش و اضطراب.",
+            menuConsult: "مشاوره با پزشک",
+            menuAbout: "درباره ما",
+            menuContact: "ارتباط با ما",
+            menuHistory: "تاریخچه آزمون‌ها",
+            menuSettings: "تنظیمات و حساب",
+            menuInvite: "دعوت از دوستان",
+            menuRoadmap: "راهنمای خودیاری",
+            warningText: "این برنامه ابزار خودارزیابی و غربالگری است و جایگزین تشخیص یا مشاوره تخصصی روان‌شناس/پزشک نیست.",
+            testName1: "آزمون خودشناسی و شخصیت",
+            testName2: "آزمون خودارزیابی نشانه‌های اضطراب",
+            question: "سؤال",
+            of: "از",
+            prevBtn: "→ سؤال قبل",
+            nextBtn: "سؤال بعد ←",
+            submitBtn: "ثبت و مشاهده نتیجه ✓",
+            exitTest: "بازگشت به خانه",
+            backHome: "بازگشت به خانه",
+            viewHistory: "مشاهده تاریخچه",
+            resultTitle: "گزارش ارزیابی شما",
+            resultSub: "نتیجه زیر بر اساس پاسخ‌های ثبت‌شده محاسبه شده است.",
+            personalityProfile: "پروفایل پنج‌گانه شخصیت",
+            personalAnalysis: "تحلیل شخصی شما",
+            overallIndex: "شاخص کلی",
+            currentLevel: "سطح فعلی",
+            rawScore: "امتیاز خام",
+            anxietyLevels: { 0: "پایین", 1: "خفیف", 2: "متوسط", 3: "بالا", 4: "بسیار بالا" },
+            settingsTitle: "تنظیمات و حساب کاربری",
+            accountInfo: "اطلاعات حساب کاربری",
+            themeLabel: "ظاهر برنامه",
+            themeDark: "تم تاریک حرفه‌ای",
+            themeLight: "تم روشن",
+            langLabel: "زبان برنامه",
+            langFa: "فارسی",
+            langEn: "English interface (questions in Persian)",
+            saveSettings: "ذخیره تنظیمات",
+            confirmBtn: "تایید",
+            cancelBtn: "انصراف",
+            logoutBtn: "خروج از حساب کاربری",
+            historyTitle: "تاریخچه ارزیابی‌ها",
+            noHistory: "هیچ نتیجه‌ای ثبت نشده است.",
+            deleteHistory: "پاک کردن تاریخچه",
+            close: "بستن",
+            consultationTitle: "مشاوره با پزشک",
+            consultationText: "به زودی",
+            aboutTitle: "درباره روان بین",
+            aboutText: "«روان‌بین» ابزاری برای خودارزیابی و آشنایی عمومی با برخی ویژگی‌های شخصیتی و پاسخ‌های مرتبط با نگرانی و تنش است.<br><br><strong>چه کمکی می‌کند؟</strong><br>• آشنایی با پنج بُعد اصلی شخصیت<br>• سنجش اولیه نشانه‌های اضطراب<br>• ارائه بازخورد توصیفی بر اساس پاسخ‌ها<br>• ارائه گزارش تفصیلی برای رشد فردی<br><br><strong>حریم خصوصی:</strong> اطلاعات برنامه در حافظه محلی همین دستگاه ذخیره می‌شود؛ در صورت پاک کردن داده‌های برنامه یا حذف آن، ممکن است اطلاعات از دست بروند.<br><br><span style='color: var(--warning);'>هشدار: این برنامه جایگزین تشخیص یا مشاوره تخصصی روان‌شناس و پزشک نمی‌باشد.</span><br><br>ساخته شده توسط مهندس محمد طاها علیزاده",
+            contactTitle: "ارتباط با ما",
+            contactText: "ما همیشه خوشحال می‌شویم نظرات، پیشنهادات و انتقادات شما را بشنویم.<br><br>برای ارتباط مستقیم با تیم پشتیبانی و مدیریت «روان بین»، می‌توانید از طریق آدرس ایمیل زیر با ما در تماس باشید:<br><br><strong style='color: var(--gold); font-size: 1.1rem;'>tahaalizadeh266@gmail.com</strong><br><br>لطفاً در صورت ارسال ایمیل، موضوع (Subject) را به صورت واضح ذکر کنید تا سریع‌تر پاسخ داده شود. ما متعهد به پاسخگویی در کوتاه‌ترین زمان ممکن هستیم.",
+            alertLoginFname: "لطفاً نام معتبر وارد کنید.",
+            alertLoginLname: "لطفاً نام خانوادگی معتبر وارد کنید.",
+            alertLoginPhone: "لطفاً شماره تلفن معتبر وارد کنید.",
+            alertSelectOption: "لطفاً ابتدا یکی از گزینه‌ها را انتخاب کنید.",
+            alertFirstQuestion: "شما در اولین سؤال هستید.",
+            alertExitTest: "اگر از آزمون خارج شوید، پاسخ‌های فعلی ذخیره نخواهند شد. مطمئن هستید؟",
+            alertConfirmTheme: "آیا از تغییر ظاهر برنامه اطمینان دارید؟",
+            alertConfirmLang: "آیا از تغییر زبان برنامه اطمینان دارید؟",
+            alertConfirmLogout: "آیا می‌خواهید از حساب فعلی خارج شوید؟",
+            alertDeleteHistory: "آیا مطمئن هستید که می‌خواهید تمام نتایج ذخیره‌شده حذف شوند؟",
+            alertNoResults: "هیچ نتیجه‌ای برای نمایش وجود ندارد.",
+            alertHistoryDeleted: "تاریخچه آزمون‌ها با موفقیت حذف شد."
+        },
+        en: {
+            loginTitle: "Ravan Been",
+            loginSubtitle: "Self-assessment and general awareness tool",
+            firstName: "First Name",
+            lastName: "Last Name",
+            phone: "Phone Number",
+            loginBtn: "Login →",
+            loginNote: "Your information and answers are stored only in this device's local storage; this storage is not encrypted.",
+            privacyConsent: "I have read the Privacy Policy and agree to local data storage.",
+            privacyButton: "Read Privacy Policy",
+            privacyTitle: "Ravan Been Privacy Policy",
+            deleteAllData: "Delete all my data",
+            deleteAllConfirm: "Delete all account details, phone number, answers, and saved results from this device? This cannot be undone.",
+            dataDeleted: "The app's local data has been deleted.",
+            resultDisclaimer: "This percentage is only your answer score divided by the maximum possible score; it is not a diagnostic tool or a validated psychometric test.",
+            privacyBody: "Ravan Been stores your first name, last name, mobile number, assessment answers, and results in this device's local storage to provide app features. This version does not send this information to a server and does not use analytics or advertising tools. Local data is not encrypted and may be accessible to people who can access this device or its backups. Use Delete all my data in Settings to remove app data from local storage. The Invite feature shares only the public app link with your device's sharing app; it does not send account details or assessment results. Assessments are non-diagnostic self-assessments, and their psychometric validity has not been established in this version.",
+            welcome: "Hello",
+            welcomeSub: "Welcome to the self-assessment tool.",
+            test1Title: "Personality & Self-Knowledge",
+            test1Desc: "Assessing the five main dimensions of personality and providing a personal profile.",
+            test2Title: "Anxiety Self-Assessment",
+            test2Desc: "Assessing the severity of symptoms related to worry, tension, and anxiety.",
+            menuConsult: "Doctor Consultation",
+            menuAbout: "About Us",
+            menuContact: "Contact Us",
+            menuHistory: "Test History",
+            menuSettings: "Settings & Account",
+            menuInvite: "Invite Friends",
+            menuRoadmap: "Self-Help Guide",
+            warningText: "This app is a self-assessment and screening tool and is not a substitute for professional diagnosis or counseling.",
+            testName1: "Personality & Self-Knowledge Test",
+            testName2: "Anxiety Self-Assessment Test",
+            question: "Question",
+            of: "of",
+            prevBtn: "← Previous",
+            nextBtn: "Next →",
+            submitBtn: "Submit & View Result ✓",
+            exitTest: "Back to Home",
+            backHome: "Back to Home",
+            viewHistory: "View History",
+            resultTitle: "Your Assessment Report",
+            resultSub: "The result below is calculated based on your recorded answers.",
+            personalityProfile: "Big Five Personality Profile",
+            personalAnalysis: "Your Personal Analysis",
+            overallIndex: "Overall Index",
+            currentLevel: "Current Level",
+            rawScore: "Raw Score",
+            anxietyLevels: { 0: "Low", 1: "Mild", 2: "Moderate", 3: "High", 4: "Very High" },
+            settingsTitle: "Settings & Account",
+            accountInfo: "Account Information",
+            themeLabel: "App Appearance",
+            themeDark: "Dark Theme",
+            themeLight: "Light Theme",
+            langLabel: "App Language",
+            langFa: "فارسی",
+            langEn: "English interface (questions in Persian)",
+            saveSettings: "Save Settings",
+            confirmBtn: "Confirm",
+            cancelBtn: "Cancel",
+            logoutBtn: "Logout",
+            historyTitle: "Assessment History",
+            noHistory: "No results recorded yet.",
+            deleteHistory: "Clear History",
+            close: "Close",
+            consultationTitle: "Doctor Consultation",
+            consultationText: "Coming soon",
+            aboutTitle: "About Ravan Been",
+            aboutText: "'Ravan Been' is a self-assessment tool for general awareness of personality characteristics and responses related to worry and tension.<br><br><strong>How does it help?</strong><br>• Getting to know the five main dimensions of personality<br>• Initial self-assessment of anxiety-related signs<br>• Descriptive feedback based on answers<br><br><strong>Privacy:</strong> App information is stored locally on this device and is not encrypted in this version. Clearing app data or uninstalling the app may remove this information.<br><br><span style='color: var(--warning);'>Warning: This app is not a substitute for professional diagnosis or counseling. The assessments are not validated diagnostic tests.</span><br><br>Created by Engineer Mohammad Taha Alizadeh",
+            contactTitle: "Contact Us",
+            contactText: "We are always happy to hear your comments, suggestions, and criticisms.<br><br>To contact the 'Ravan Been' support and management team directly, you can reach us via the following email address:<br><br><strong style='color: var(--gold); font-size: 1.1rem;'>tahaalizadeh266@gmail.com</strong><br><br>Please state the subject clearly if you send an email so we can respond faster. We are committed to responding in the shortest possible time.",
+            alertLoginFname: "Please enter a valid first name.",
+            alertLoginLname: "Please enter a valid last name.",
+            alertLoginPhone: "Please enter a valid phone number.",
+            alertSelectOption: "Please select one of the options first.",
+            alertFirstQuestion: "You are on the first question.",
+            alertExitTest: "If you exit the test, current answers will not be saved. Are you sure?",
+            alertConfirmTheme: "Are you sure you want to change the app appearance?",
+            alertConfirmLang: "Are you sure you want to change the app language?",
+            alertConfirmLogout: "Are you sure you want to log out?",
+            alertDeleteHistory: "Are you sure you want to delete all saved results?",
+            alertNoResults: "There are no results to display.",
+            alertHistoryDeleted: "Test history has been successfully deleted."
+        }
+    };
+
+    // ==========================================
+    // سوالات آزمون‌ها
+    // ==========================================
+    const BIG_FIVE_QUESTIONS_FA = [
+        {id: 1, trait: "برون‌گرایی", reverse: false, text: "از بودن در جمع‌های شلوغ و اجتماعی لذت می‌برم."},
+        {id: 2, trait: "برون‌گرایی", reverse: false, text: "معمولاً شروع‌کننده گفت‌وگو با افراد جدید هستم."},
+        {id: 3, trait: "برون‌گرایی", reverse: false, text: "در جمع‌ها انرژی زیادی دارم."},
+        {id: 4, trait: "برون‌گرایی", reverse: false, text: "دوست دارم فعالیت‌های اجتماعی مختلفی داشته باشم."},
+        {id: 5, trait: "برون‌گرایی", reverse: false, text: "صحبت کردن در برابر دیگران معمولاً برایم راحت است."},
+        {id: 6, trait: "برون‌گرایی", reverse: false, text: "از آشنایی با افراد جدید استقبال می‌کنم."},
+        {id: 7, trait: "برون‌گرایی", reverse: false, text: "در محیط‌های اجتماعی به‌راحتی خودم را نشان می‌دهم."},
+        {id: 8, trait: "برون‌گرایی", reverse: false, text: "معمولاً در جمع‌ها فعال و پرحرف هستم."},
+        {id: 9, trait: "برون‌گرایی", reverse: true, text: "ترجیح می‌دهم بیشتر اوقات تنها باشم."},
+        {id: 10, trait: "برون‌گرایی", reverse: true, text: "در جمع‌های اجتماعی معمولاً ساکت می‌مانم."},
+        {id: 11, trait: "توافق‌پذیری", reverse: false, text: "معمولاً احساسات و نیازهای دیگران را در نظر می‌گیرم."},
+        {id: 12, trait: "توافق‌پذیری", reverse: false, text: "کمک کردن به دیگران برایم ارزشمند است."},
+        {id: 13, trait: "توافق‌پذیری", reverse: false, text: "در برخورد با دیگران با احترام رفتار می‌کنم."},
+        {id: 14, trait: "توافق‌پذیری", reverse: false, text: "به احساسات اطرافیان حساس هستم."},
+        {id: 15, trait: "توافق‌پذیری", reverse: false, text: "در اختلاف‌ها تلاش می‌کنم منصفانه رفتار کنم."},
+        {id: 16, trait: "توافق‌پذیری", reverse: false, text: "معمولاً شنونده خوبی برای دیگران هستم."},
+        {id: 17, trait: "توافق‌پذیری", reverse: false, text: "همکاری با دیگران را به رقابت بی‌دلیل ترجیح می‌دهم."},
+        {id: 18, trait: "توافق‌پذیری", reverse: false, text: "در روابط، قابل اعتماد و همراه هستم."},
+        {id: 19, trait: "توافق‌پذیری", reverse: true, text: "گاهی نسبت به مشکلات دیگران بی‌تفاوت می‌شوم."},
+        {id: 20, trait: "توافق‌پذیری", reverse: true, text: "در بحث‌ها معمولاً بیشتر به برنده شدن فکر می‌کنم تا درک طرف مقابل."},
+        {id: 21, trait: "وظیفه‌شناسی", reverse: false, text: "برای کارها و اهدافم برنامه‌ریزی می‌کنم."},
+        {id: 22, trait: "وظیفه‌شناسی", reverse: false, text: "معمولاً کارهایی را که شروع می‌کنم به پایان می‌رسانم."},
+        {id: 23, trait: "وظیفه‌شناسی", reverse: false, text: "به زمان‌بندی کارها اهمیت می‌دهم."},
+        {id: 24, trait: "وظیفه‌شناسی", reverse: false, text: "قبل از تصمیم‌های مهم، جوانب مختلف را بررسی می‌کنم."},
+        {id: 25, trait: "وظیفه‌شناسی", reverse: false, text: "مسئولیت‌های خود را جدی می‌گیرم."},
+        {id: 26, trait: "وظیفه‌شناسی", reverse: false, text: "معمولاً وسایل و کارهای خود را منظم نگه می‌دارم."},
+        {id: 27, trait: "وظیفه‌شناسی", reverse: false, text: "برای رسیدن به اهدافم پشتکار دارم."},
+        {id: 28, trait: "وظیفه‌شناسی", reverse: false, text: "در انجام وظایف مهم، تمرکز خود را حفظ می‌کنم."},
+        {id: 29, trait: "وظیفه‌شناسی", reverse: true, text: "اغلب کارهای مهم را به آخرین لحظه موکول می‌کنم."},
+        {id: 30, trait: "وظیفه‌شناسی", reverse: true, text: "در حفظ نظم شخصی معمولاً مشکل دارم."},
+        {id: 31, trait: "ثبات هیجانی", reverse: true, text: "در موقعیت‌های دشوار خیلی زود مضطرب می‌شوم."},
+        {id: 32, trait: "ثبات هیجانی", reverse: true, text: "گاهی نگرانی‌هایم بیش از حد ذهنم را درگیر می‌کنند."},
+        {id: 33, trait: "ثبات هیجانی", reverse: true, text: "نسبت به اتفاق‌های ناخوشایند واکنش احساسی شدیدی نشان می‌دهم."},
+        {id: 34, trait: "ثبات هیجانی", reverse: true, text: "وقتی مشکلی پیش می‌آید، به‌سختی آرام می‌شوم."},
+        {id: 35, trait: "ثبات هیجانی", reverse: true, text: "اغلب درباره اتفاقات آینده نگرانی دارم."},
+        {id: 36, trait: "ثبات هیجانی", reverse: true, text: "احساسات من گاهی به سرعت تغییر می‌کنند."},
+        {id: 37, trait: "ثبات هیجانی", reverse: true, text: "انتقاد دیگران ممکن است برای مدت زیادی ذهنم را مشغول کند."},
+        {id: 38, trait: "ثبات هیجانی", reverse: true, text: "در شرایط فشار روانی زود احساس خستگی می‌کنم."},
+        {id: 39, trait: "ثبات هیجانی", reverse: false, text: "حتی هنگام فشار و مشکل، معمولاً آرامش خود را حفظ می‌کنم."},
+        {id: 40, trait: "ثبات هیجانی", reverse: false, text: "بعد از یک اتفاق ناخوشایند معمولاً می‌توانم دوباره تعادل خود را پیدا کنم."},
+        {id: 41, trait: "گشودگی به تجربه", reverse: false, text: "از یادگیری موضوعات جدید لذت می‌برم."},
+        {id: 42, trait: "گشودگی به تجربه", reverse: false, text: "به ایده‌های متفاوت و جدید علاقه‌مند هستم."},
+        {id: 43, trait: "گشودگی به تجربه", reverse: false, text: "از تجربه کردن روش‌های جدید استقبال می‌کنم."},
+        {id: 44, trait: "گشودگی به تجربه", reverse: false, text: "هنر و خلاقیت برایم جذاب است."},
+        {id: 45, trait: "گشودگی به تجربه", reverse: false, text: "اغلب درباره موضوعات مختلف کنجکاو هستم."},
+        {id: 46, trait: "گشودگی به تجربه", reverse: false, text: "می‌توانم مسائل را از دیدگاه‌های مختلف بررسی کنم."},
+        {id: 47, trait: "گشودگی به تجربه", reverse: false, text: "از تغییر و تجربه‌های تازه معمولاً استقبال می‌کنم."},
+        {id: 48, trait: "گشودگی به تجربه", reverse: false, text: "تفکر خلاق در زندگی من جایگاه مهمی دارد."},
+        {id: 49, trait: "گشودگی به تجربه", reverse: true, text: "ترجیح می‌دهم همیشه فقط از روش‌های آشنا استفاده کنم."},
+        {id: 50, trait: "گشودگی به تجربه", reverse: true, text: "موضوعات جدید معمولاً برایم جذابیت چندانی ندارند."}
+    ];
+
+    const ANXIETY_QUESTIONS_FA = [
+        {id: 1, domain: "نگرانی", text: "چقدر احساس می‌کنید بیش از حد درباره مسائل مختلف نگران هستید؟"},
+        {id: 2, domain: "نگرانی", text: "چقدر کنترل کردن نگرانی‌ها برایتان دشوار است؟"},
+        {id: 3, domain: "نگرانی", text: "چقدر درباره اتفاقاتی که هنوز رخ نداده‌اند فکر می‌کنید؟"},
+        {id: 4, domain: "نگرانی", text: "چقدر ذهن شما درگیر احتمال رخ دادن اتفاقات بد می‌شود؟"},
+        {id: 5, domain: "نگرانی", text: "چقدر برای مسائل کوچک بیش از اندازه فکر می‌کنید؟"},
+        {id: 6, domain: "تنش", text: "چقدر احساس تنش یا فشار روانی دارید؟"},
+        {id: 7, domain: "تنش", text: "چقدر احساس می‌کنید نمی‌توانید به‌طور کامل آرام شوید؟"},
+        {id: 8, domain: "تنش", text: "چقدر بدن شما در زمان نگرانی دچار تنش می‌شود؟"},
+        {id: 9, domain: "تنش", text: "چقدر احساس بی‌قراری ذهنی دارید؟"},
+        {id: 10, domain: "تنش", text: "چقدر احساس می‌کنید تحت فشار روانی هستید؟"},
+        {id: 11, domain: "بی‌قراری", text: "چقدر برایتان دشوار است مدت زیادی آرام و بی‌حرکت بمانید؟"},
+        {id: 12, domain: "بی‌قراری", text: "چقدر احساس بی‌قراری می‌کنید؟"},
+        {id: 13, domain: "بی‌قراری", text: "چقدر هنگام استرس نیاز دارید دائماً کاری انجام دهید؟"},
+        {id: 14, domain: "بی‌قراری", text: "چقدر احساس ناآرامی دارید؟"},
+        {id: 15, domain: "بی‌قراری", text: "چقدر برای استراحت ذهنی مشکل دارید؟"},
+        {id: 16, domain: "تمرکز", text: "چقدر اضطراب روی تمرکز شما تأثیر می‌گذارد؟"},
+        {id: 17, domain: "تمرکز", text: "چقدر هنگام نگرانی نمی‌توانید روی یک کار تمرکز کنید؟"},
+        {id: 18, domain: "تمرکز", text: "چقدر افکار مزاحم باعث حواس‌پرتی شما می‌شوند؟"},
+        {id: 19, domain: "تمرکز", text: "چقدر هنگام انجام کارهای مهم ذهنتان سراغ نگرانی‌های دیگر می‌رود؟"},
+        {id: 20, domain: "تمرکز", text: "چقدر حفظ تمرکز در روزهای پراسترس برایتان دشوار است؟"},
+        {id: 21, domain: "جسمانی", text: "چقدر هنگام اضطراب ضربان قلب خود را بیشتر احساس می‌کنید؟"},
+        {id: 22, domain: "جسمانی", text: "چقدر در شرایط استرس‌زا دچار تعریق می‌شوید؟"},
+        {id: 23, domain: "جسمانی", text: "چقدر در زمان نگرانی احساس گرفتگی عضلات دارید؟"},
+        {id: 24, domain: "جسمانی", text: "چقدر در شرایط اضطرابی تنفس شما تغییر می‌کند؟"},
+        {id: 25, domain: "جسمانی", text: "چقدر در زمان استرس احساس ناراحتی جسمانی می‌کنید؟"},
+        {id: 26, domain: "خواب", text: "چقدر نگرانی باعث دشواری در به خواب رفتن شما می‌شود؟"},
+        {id: 27, domain: "خواب", text: "چقدر هنگام خواب ذهن شما درگیر افکار مختلف است؟"},
+        {id: 28, domain: "خواب", text: "چقدر به دلیل نگرانی خواب شما سبک یا ناآرام می‌شود؟"},
+        {id: 29, domain: "خواب", text: "چقدر بعد از بیدار شدن همچنان احساس خستگی می‌کنید؟"},
+        {id: 30, domain: "خواب", text: "چقدر نگرانی‌های روزانه کیفیت خواب شما را کاهش می‌دهند؟"},
+        {id: 31, domain: "ترس", text: "چقدر بدون دلیل مشخص احساس ترس یا نگرانی می‌کنید؟"},
+        {id: 32, domain: "ترس", text: "چقدر منتظر وقوع یک اتفاق ناخوشایند هستید؟"},
+        {id: 33, domain: "ترس", text: "چقدر در موقعیت‌های نامطمئن احساس اضطراب می‌کنید؟"},
+        {id: 34, domain: "ترس", text: "چقدر ترس از اشتباه کردن شما را محدود می‌کند؟"},
+        {id: 35, domain: "ترس", text: "چقدر نگرانی از آینده باعث کاهش آرامش شما می‌شود؟"},
+        {id: 36, domain: "تحریک‌پذیری", text: "چقدر هنگام فشار روانی زود عصبانی می‌شوید؟"},
+        {id: 37, domain: "تحریک‌پذیری", text: "چقدر مسائل کوچک در زمان استرس شما را ناراحت می‌کنند؟"},
+        {id: 38, domain: "تحریک‌پذیری", text: "چقدر تحمل شما در زمان نگرانی کاهش پیدا می‌کند؟"},
+        {id: 39, domain: "تحریک‌پذیری", text: "چقدر احساس می‌کنید در دوره‌های پراسترس زودتر از معمول واکنش نشان می‌دهید؟"},
+        {id: 40, domain: "تحریک‌پذیری", text: "چقدر اضطراب روی روابط شما تأثیر می‌گذارد؟"},
+        {id: 41, domain: "عمومی", text: "چقدر احساس می‌کنید نگرانی‌های شما بیش از حد معمول شده‌اند؟"},
+        {id: 42, domain: "عمومی", text: "چقدر اضطراب فعالیت‌های روزمره شما را تحت تأثیر قرار می‌دهد؟"},
+        {id: 43, domain: "عمومی", text: "چقدر به دلیل نگرانی از بعضی موقعیت‌ها اجتناب می‌کنید؟"},
+        {id: 44, domain: "عمومی", text: "چقدر احساس می‌کنید نگرانی‌ها انرژی ذهنی شما را مصرف می‌کنند؟"},
+        {id: 45, domain: "عمومی", text: "چقدر آرام کردن خودتان هنگام اضطراب دشوار است؟"},
+        {id: 46, domain: "عمومی", text: "چقدر اضطراب روی کیفیت زندگی شما اثر گذاشته است؟"},
+        {id: 47, domain: "عمومی", text: "چقدر هنگام تصمیم‌گیری دچار نگرانی و تردید می‌شوید؟"},
+        {id: 48, domain: "عمومی", text: "چقدر فشارهای روزمره برای شما از نظر ذهنی سنگین هستند؟"},
+        {id: 49, domain: "عمومی", text: "چقدر احساس می‌کنید ذهن شما به‌سختی از نگرانی جدا می‌شود؟"},
+        {id: 50, domain: "عمومی", text: "چقدر در هفته‌های اخیر احساس اضطراب یا نگرانی داشته‌اید؟"}
+    ];
+
+    // نسخه انگلیسی سوالات (برای سادگی، فقط ترجمه ماشینی ساده شده - می‌توانید دقیق‌تر کنید)
+    const BIG_FIVE_QUESTIONS_EN = BIG_FIVE_QUESTIONS_FA.map(q => ({
+        ...q,
+        trait: { "برون‌گرایی": "Extraversion", "توافق‌پذیری": "Agreeableness", "وظیفه‌شناسی": "Conscientiousness", "ثبات هیجانی": "Emotional Stability", "گشودگی به تجربه": "Openness to Experience" }[q.trait],
+        text: q.text // متن پرسش‌ها در نسخه فعلی فارسی است؛ ترجمه کامل انگلیسی باید پیش از فعال‌سازی انگلیسی انجام شود
+    }));
+
+    const ANXIETY_QUESTIONS_EN = ANXIETY_QUESTIONS_FA.map(q => ({
+        ...q,
+        domain: { "نگرانی": "Worry", "تنش": "Tension", "بی‌قراری": "Restlessness", "تمرکز": "Concentration", "جسمانی": "Physical", "خواب": "Sleep", "ترس": "Fear", "تحریک‌پذیری": "Irritability", "عمومی": "General" }[q.domain],
+        text: q.text // متن پرسش‌ها در نسخه فعلی فارسی است؛ ترجمه کامل انگلیسی باید پیش از فعال‌سازی انگلیسی انجام شود
+    }));
+
+
+    // ==========================================
+    // ابزارهای ایمنی ورودی و ذخیره‌سازی
+    // ==========================================
+    // Escape user-controlled text before inserting it into HTML templates.
+    const escapeHTML = (value) => String(value ?? '').replace(/[&<>"']/g, (char) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[char]);
+
+    const safeReadJSON = (key, fallback) => {
+        try {
+            const raw = localStorage.getItem(key);
+            if (raw === null) return fallback;
+            const parsed = JSON.parse(raw);
+            return parsed ?? fallback;
+        } catch (error) {
+            console.warn(`Stored data for ${key} could not be read.`, error);
+            return fallback;
+        }
+    };
+
+    const safeWriteJSON = (key, value) => {
+        try {
+            localStorage.setItem(key, JSON.stringify(value));
+            return true;
+        } catch (error) {
+            console.error(`Stored data for ${key} could not be saved.`, error);
+            alert('ذخیره اطلاعات انجام نشد. فضای ذخیره‌سازی دستگاه را بررسی کنید.');
+            return false;
+        }
+    };
+
+    const normalizePhone = (value) => String(value ?? '')
+        .trim()
+        .replace(/[۰-۹]/g, digit => String('۰۱۲۳۴۵۶۷۸۹'.indexOf(digit)))
+        .replace(/[٠-٩]/g, digit => String('٠١٢٣٤٥٦٧٨٩'.indexOf(digit)));
+
+    const isValidIranianMobile = (value) => /^09\d{9}$/.test(normalizePhone(value));
+
+    const isValidName = (value) => {
+        const name = String(value ?? '').trim();
+        return name.length >= 2 && name.length <= 60 && !/[\u0000-\u001F\u007F]/.test(name);
+    };
+
+    // ==========================================
+    // دیتابیس و ابزارها
+    // ==========================================
+    const DB = {
+        getUsers: () => {
+            const value = safeReadJSON('psych_users', []);
+            return Array.isArray(value) ? value.filter(u => u && typeof u === 'object') : [];
+        },
+        saveUsers: (users) => safeWriteJSON('psych_users', users),
+        getResults: () => {
+            const value = safeReadJSON('psych_results', []);
+            return Array.isArray(value) ? value.filter(r => r && typeof r === 'object') : [];
+        },
+        saveResults: (results) => safeWriteJSON('psych_results', results),
+        getCurrentUser: () => {
+            const user = safeReadJSON('psych_current_user', null);
+            return user && typeof user === 'object' && isValidName(user.firstName) &&
+                isValidName(user.lastName) && isValidIranianMobile(user.phone) ? user : null;
+        },
+        setCurrentUser: (user) => safeWriteJSON('psych_current_user', user),
+        clearCurrentUser: () => {
+            try { localStorage.removeItem('psych_current_user'); return true; }
+            catch (error) { console.error('Could not clear current session.', error); return false; }
+        },
+        getRegisteredProfile: () => safeReadJSON('psych_registered_profile', null),
+        setRegisteredProfile: (user) => safeWriteJSON('psych_registered_profile', user),
+
+        getLang: () => {
+            try { return localStorage.getItem('psych_lang') === 'en' ? 'en' : 'fa'; }
+            catch (_) { return 'fa'; }
+        },
+        setLang: (lang) => {
+            try { localStorage.setItem('psych_lang', lang === 'en' ? 'en' : 'fa'); return true; }
+            catch (error) { console.error('Could not save language.', error); return false; }
+        },
+        getTheme: () => {
+            try { return localStorage.getItem('psych_theme') === 'light' ? 'light' : 'dark'; }
+            catch (_) { return 'dark'; }
+        },
+        setTheme: (theme) => {
+            try { localStorage.setItem('psych_theme', theme === 'light' ? 'light' : 'dark'); return true; }
+            catch (error) { console.error('Could not save theme.', error); return false; }
+        },
+
+        addUser: function(firstName, lastName, phone) {
+            if (!isValidName(firstName) || !isValidName(lastName) || !isValidIranianMobile(phone)) return null;
+            const users = this.getUsers();
+            const normalized = normalizePhone(phone);
+            const existing = users.find(u => normalizePhone(u.phone) === normalized);
+            if (existing) {
+                existing.firstName = String(firstName).trim();
+                existing.lastName = String(lastName).trim();
+                existing.phone = normalized;
+                return this.saveUsers(users) ? existing : null;
+            }
+            const newUser = {
+                id: (typeof crypto !== 'undefined' && crypto.randomUUID)
+                    ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`,
+                firstName: String(firstName).trim(),
+                lastName: String(lastName).trim(),
+                phone: normalized,
+                createdAt: new Date().toISOString()
+            };
+            users.push(newUser);
+            return this.saveUsers(users) ? newUser : null;
+        },
+        addResult: function(userId, type, score, resultJson) {
+            if (!userId || !['personality', 'anxiety'].includes(type) || !Number.isFinite(Number(score)) || Number(score) < 0 || Number(score) > 100) return false;
+            const results = this.getResults();
+            results.push({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, userId, testType: type, score, resultJson: JSON.stringify(resultJson), createdAt: new Date().toISOString() });
+            return this.saveResults(results);
+        },
+        getUserResults: function(userId) {
+            return this.getResults().filter(r => r.userId === userId).sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+        },
+        deleteUserHistory: function(userId) {
+            const results = this.getResults().filter(r => r.userId !== userId);
+            return this.saveResults(results);
+        },
+        deleteAllData: function() {
+            const keys = ['psych_users', 'psych_results', 'psych_current_user', 'psych_registered_profile', 'psych_lang', 'psych_theme'];
+            try {
+                keys.forEach(key => localStorage.removeItem(key));
+                return true;
+            } catch (error) {
+                console.error('Could not delete all local data.', error);
+                return false;
+            }
+        }
+    };
+
+    // ==========================================
+    // اپلیکیشن اصلی
+    // ==========================================
+    const App = {
+        state: {
+            user: null,
+            currentTest: null,
+            questions: [],
+            currentQuestionIndex: 0,
+            answers: {},
+            lang: DB.getLang(),
+            theme: DB.getTheme()
+        },
+
+        t: function(key) {
+            const langData = TRANSLATIONS[this.state.lang];
+            const keys = key.split('.');
+            let val = langData;
+            for (let k of keys) { if (val) val = val[k]; }
+            return val || key;
+        },
+
+        getQuestions: function(type) {
+            if (type === 'personality') {
+                return this.state.lang === 'fa' ? BIG_FIVE_QUESTIONS_FA : BIG_FIVE_QUESTIONS_EN;
+            } else {
+                return this.state.lang === 'fa' ? ANXIETY_QUESTIONS_FA : ANXIETY_QUESTIONS_EN;
+            }
+        },
+
+        render: function() {
+            const container = document.getElementById('app');
+            container.innerHTML = '';
+
+            // اعمال تم
+            if (this.state.theme === 'light') document.body.classList.add('light-theme');
+            else document.body.classList.remove('light-theme');
+
+            // تنظیم جهت صفحه
+            document.documentElement.dir = this.state.lang === 'fa' ? 'rtl' : 'ltr';
+            document.documentElement.lang = this.state.lang;
+
+            if (!this.state.user) {
+                this.renderLogin(container);
+            } else if (this.state.currentTest) {
+                this.renderQuestion(container);
+            } else {
+                this.renderHome(container);
+            }
+        },
+
+        renderLogin: function(container) {
+            container.innerHTML = `
+                <div class="card" style="max-width: 400px; margin: auto; margin-top: 5vh;">
+                    <div class="text-center" style="margin-bottom: 15px;">
+                        <div style="font-size: 2.5rem; color: var(--gold); margin-bottom: 5px;">◈</div>
+                        <h1 style="font-size: 1.5rem;">${this.t('loginTitle')}</h1>
+                        <p style="font-size: 0.8rem;">${this.t('loginSubtitle')}</p>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-fname">${this.t('firstName')}</label>
+                        <input type="text" id="login-fname" class="form-control" autocomplete="given-name" maxlength="60" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-lname">${this.t('lastName')}</label>
+                        <input type="text" id="login-lname" class="form-control" autocomplete="family-name" maxlength="60" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-phone">${this.t('phone')}</label>
+                        <input type="tel" id="login-phone" class="form-control" inputmode="numeric" autocomplete="tel-national" maxlength="11" pattern="09[0-9]{9}" required>
+                    </div>
+                    <div class="form-group" style="margin-top: 12px;">
+                        <label style="display:flex; align-items:flex-start; gap:8px; font-weight:normal; line-height:1.7;">
+                            <input type="checkbox" id="privacy-consent" style="margin-top:5px; accent-color:var(--gold);" required>
+                            <span>${this.t('privacyConsent')}</span>
+                        </label>
+                        <button type="button" class="btn btn-ghost" id="btn-open-privacy" style="margin-top:6px;">${this.t('privacyButton')}</button>
+                    </div>
+                    <button class="btn btn-gold" id="btn-login">${this.t('loginBtn')}</button>
+                    <p class="text-center" style="font-size: 0.7rem; margin-top: 10px;">${this.t('loginNote')}</p>
+                </div>
+            `;
+
+            document.getElementById('btn-open-privacy').addEventListener('click', () => this.showModal('privacy'));
+
+            document.getElementById('btn-login').addEventListener('click', () => {
+                if (!document.getElementById('privacy-consent').checked) {
+                    return alert(this.state.lang === 'fa' ? 'برای ادامه، سیاست حریم خصوصی را مطالعه و تأیید کنید.' : 'Please read and accept the Privacy Policy to continue.');
+                }
+                const fn = document.getElementById('login-fname').value.trim();
+                const ln = document.getElementById('login-lname').value.trim();
+                const rawPhone = document.getElementById('login-phone').value.trim();
+
+                const normalizedPhone = normalizePhone(rawPhone);
+
+                if (!fn || !ln || !rawPhone) {
+                    return alert('لطفاً همه اطلاعات را پر کنید.');
+                }
+                if (!isValidName(fn)) return alert(this.t('alertLoginFname'));
+                if (!isValidName(ln)) return alert(this.t('alertLoginLname'));
+                // شماره باید دقیقاً ۱۱ رقم باشد؛ جداکننده یا نویسه اضافی پذیرفته نمی‌شود.
+                if (!isValidIranianMobile(normalizedPhone)) {
+                    return alert('شماره تلفن همراه معتبر نیست؛ لطفاً دقیقاً ۱۱ رقم و با ۰۹ وارد کنید.');
+                }
+
+                const user = DB.addUser(fn, ln, normalizedPhone);
+                if (!user) return alert('ذخیره اطلاعات انجام نشد. لطفاً فضای ذخیره‌سازی دستگاه را بررسی و دوباره تلاش کنید.');
+                if (!DB.setCurrentUser(user) || !DB.setRegisteredProfile(user)) {
+                    DB.clearCurrentUser();
+                    return alert('ذخیره اطلاعات حساب کامل نشد. لطفاً دوباره تلاش کنید.');
+                }
+                this.state.user = user;
+                this.render();
+            });
+        },
+
+        renderHome: function(container) {
+            const user = this.state.user;
+            container.innerHTML = `
+                <div class="header">
+                    <div>
+                        <h2>${this.t('welcome')} ${escapeHTML(user.firstName)}</h2>
+                        <div class="subtitle">${this.t('welcomeSub')}</div>
+                    </div>
+                </div>
+
+                <div class="grid-cards">
+                    <div class="test-card" id="test-personality">
+                        <div class="number">01</div>
+                        <h3>${this.t('test1Title')}</h3>
+                        <p>${this.t('test1Desc')}</p>
+                    </div>
+                    <div class="test-card" id="test-anxiety">
+                        <div class="number">02</div>
+                        <h3>${this.t('test2Title')}</h3>
+                        <p>${this.t('test2Desc')}</p>
+                    </div>
+                </div>
+
+                <div class="main-menu-grid">
+                    <button class="btn btn-gold" id="btn-consult">${this.t('menuConsult')}</button>
+                    <button class="btn btn-ghost" id="btn-contact">${this.t('menuContact')}</button>
+                    <button class="btn btn-ghost" id="btn-history">${this.t('menuHistory')}</button>
+                    <button class="btn btn-ghost" id="btn-settings">${this.t('menuSettings')}</button>
+                    <button class="btn btn-ghost" id="btn-invite">${this.t('menuInvite')}</button>
+                    <button class="btn btn-ghost" id="btn-roadmap">${this.t('menuRoadmap')}</button>
+                    <button class="btn btn-ghost" id="btn-about" style="grid-column: span 2;">${this.t('menuAbout')}</button>
+                </div>
+
+                <p class="text-center" style="font-size: 0.7rem; margin-top: 15px; color: var(--warning);">
+                    ${this.t('warningText')}
+                </p>
+            `;
+
+            document.getElementById('test-personality').addEventListener('click', () => this.startTest('personality'));
+            document.getElementById('test-anxiety').addEventListener('click', () => this.startTest('anxiety'));
+            document.getElementById('btn-consult').addEventListener('click', () => this.showModal('consultation'));
+            document.getElementById('btn-about').addEventListener('click', () => this.showModal('about'));
+            document.getElementById('btn-contact').addEventListener('click', () => this.showModal('contact'));
+            document.getElementById('btn-history').addEventListener('click', () => this.showHistory());
+            document.getElementById('btn-settings').addEventListener('click', () => this.showSettings());
+            document.getElementById('btn-invite').addEventListener('click', () => this.showModal('invite'));
+            document.getElementById('btn-roadmap').addEventListener('click', () => this.showRoadmap());
+        },
+
+        startTest: function(type) {
+            this.state.currentTest = type;
+            this.state.questions = this.getQuestions(type);
+            this.state.currentQuestionIndex = 0;
+            this.state.answers = {};
+            this.render();
+        },
+
+        renderQuestion: function(container) {
+            const q = this.state.questions[this.state.currentQuestionIndex];
+            const total = this.state.questions.length;
+            const progress = ((this.state.currentQuestionIndex + 1) / total) * 100;
+            const testName = this.state.currentTest === 'personality' ? this.t('testName1') : this.t('testName2');
+            const category = q.trait || q.domain;
+
+            let optionsHtml = '';
+            const options = this.state.currentTest === 'personality' 
+                ? [{v:1, t:'کاملاً مخالفم', en:'Strongly Disagree'}, {v:2, t:'مخالفم', en:'Disagree'}, {v:3, t:'نظری ندارم', en:'Neutral'}, {v:4, t:'موافقم', en:'Agree'}, {v:5, t:'کاملاً موافقم', en:'Strongly Agree'}]
+                : [{v:0, t:'هرگز', en:'Never'}, {v:1, t:'به‌ندرت', en:'Rarely'}, {v:2, t:'گاهی', en:'Sometimes'}, {v:3, t:'اغلب', en:'Often'}, {v:4, t:'تقریباً همیشه', en:'Almost Always'}];
+
+            const savedAnswer = this.state.answers[q.id] !== undefined ? this.state.answers[q.id] : -1;
+
+            options.forEach(opt => {
+                const checked = savedAnswer === opt.v ? 'checked' : '';
+                const label = this.state.lang === 'fa' ? opt.t : opt.en;
+                optionsHtml += `
+                    <label class="option-label">
+                        <input type="radio" name="q_answer" value="${opt.v}" ${checked}>
+                        <span>${label}</span>
+                    </label>
+                `;
+            });
+
+            container.innerHTML = `
+                <div class="header">
+                    <div>
+                        <h2>${testName}</h2>
+                        <div class="subtitle">${this.t('question')} ${this.state.currentQuestionIndex + 1} ${this.t('of')} ${total}</div>
+                    </div>
+                </div>
+
+                <div class="progress-container">
+                    <div class="progress-bar" style="width: ${progress}%;"></div>
+                </div>
+
+                <div class="card" style="margin-top: 10px;">
+                    <div style="color: var(--gold); font-weight: bold; margin-bottom: 10px; font-size: 0.8rem;">${escapeHTML(category)}</div>
+                    <h3 style="font-size: 1rem; line-height: 1.5; margin-bottom: 15px;">${escapeHTML(q.text)}</h3>
+                    <div id="options-container">
+                        ${optionsHtml}
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: 8px; margin-top: 15px;">
+                    <button class="btn btn-ghost" style="flex: 1;" id="btn-prev">${this.t('prevBtn')}</button>
+                    <button class="btn btn-gold" style="flex: 2;" id="btn-next">${this.state.currentQuestionIndex === total - 1 ? this.t('submitBtn') : this.t('nextBtn')}</button>
+                </div>
+                <button class="btn btn-ghost" style="margin-top: 8px;" id="btn-exit-test">${this.t('exitTest')}</button>
+            `;
+
+            document.getElementById('btn-prev').addEventListener('click', () => {
+                this.saveCurrentAnswer();
+                if (this.state.currentQuestionIndex > 0) {
+                    this.state.currentQuestionIndex--;
+                    this.render();
+                } else {
+                    alert(this.t('alertFirstQuestion'));
+                }
+            });
+
+            document.getElementById('btn-next').addEventListener('click', () => {
+                if (this.saveCurrentAnswer()) {
+                    if (this.state.currentQuestionIndex >= total - 1) {
+                        this.completeTest();
+                    } else {
+                        this.state.currentQuestionIndex++;
+                        this.render();
+                    }
+                }
+            });
+
+            document.getElementById('btn-exit-test').addEventListener('click', () => {
+                if(confirm(this.t('alertExitTest'))) {
+                    this.state.currentTest = null;
+                    this.render();
+                }
+            });
+        },
+
+        saveCurrentAnswer: function() {
+            const selected = document.querySelector('input[name="q_answer"]:checked');
+            if (!selected) {
+                alert(this.t('alertSelectOption'));
+                return false;
+            }
+            const q = this.state.questions[this.state.currentQuestionIndex];
+            this.state.answers[q.id] = parseInt(selected.value);
+            return true;
+        },
+
+        calculateBigFive: function() {
+            const traits = {};
+            this.state.questions.forEach(q => {
+                if (!traits[q.trait]) traits[q.trait] = [];
+                const raw = this.state.answers[q.id] || 3;
+                const score = q.reverse ? (6 - raw) : raw;
+                traits[q.trait].push(score);
+            });
+            const result = {};
+            for (const [trait, values] of Object.entries(traits)) {
+                const max = values.length * 5;
+                const min = values.length * 1;
+                const sum = values.reduce((a,b) => a+b, 0);
+                const pct = ((sum - min) / (max - min)) * 100;
+                result[trait] = Math.round(pct * 10) / 10;
+            }
+            return result;
+        },
+
+        calculateAnxiety: function() {
+            const total = Object.values(this.state.answers).reduce((a,b) => a+b, 0);
+            const max = this.state.questions.length * 4;
+            const pct = max > 0 ? (total / max) * 100 : 0;
+            return { total, maximum: max, percentage: Math.round(pct * 10) / 10 };
+        },
+
+        personalityLevel: function(score) {
+            if (score < 35) return "low";
+            if (score < 65) return "medium";
+            return "high";
+        },
+
+        anxietyLevel: function(pct) {
+            if (pct <= 20) return { textKey: 0, color: "var(--success)" };
+            if (pct <= 40) return { textKey: 1, color: "var(--success)" };
+            if (pct <= 60) return { textKey: 2, color: "var(--warning)" };
+            if (pct <= 80) return { textKey: 3, color: "var(--danger)" };
+            return { textKey: 4, color: "var(--danger)" };
+        },
+
+        completeTest: function() {
+            let result, score, type;
+            if (this.state.currentTest === 'personality') {
+                const scores = this.calculateBigFive();
+                result = { scores, type: 'Big Five' };
+                score = Object.values(scores).reduce((a,b) => a+b, 0) / Object.keys(scores).length;
+                type = 'personality';
+            } else {
+                const anx = this.calculateAnxiety();
+                result = { anxiety: anx, type: 'Anxiety Self-Assessment' };
+                score = anx.percentage;
+                type = 'anxiety';
+            }
+            if (!DB.addResult(this.state.user.id, type, score, result)) {
+                alert(this.state.lang === 'fa'
+                    ? 'نتیجه به دلیل محدودیت فضای ذخیره‌سازی ثبت نشد. لطفاً فضای دستگاه را بررسی کنید.'
+                    : 'The result could not be saved. Please check the device storage.');
+                return;
+            }
+            this.showResult(type, result);
+        },
+
+        showResult: function(type, result) {
+            const container = document.getElementById('app');
+            let contentHtml = '';
+
+            if (type === 'personality') {
+                const scores = result.scores;
+                contentHtml = `
+                    <div class="header">
+                        <div>
+                            <h2>${this.t('resultTitle')}</h2>
+                            <div class="subtitle">${this.t('resultSub')}</div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <h3 style="text-align: right; margin-bottom: 15px;">${this.t('personalityProfile')}</h3>
+                        <div style="margin-bottom: 15px;">
+                            ${Object.entries(scores).map(([trait, score]) => `
+                                <div class="result-bar-container">
+                                    <div class="result-bar-label">${trait}</div>
+                                    <div class="result-bar-bg">
+                                        <div class="result-bar-fill" style="width: ${score}%;"></div>
+                                    </div>
+                                    <div class="result-bar-value">${Math.round(score)}%</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <h3 style="text-align: right; margin-bottom: 10px;">${this.t('personalAnalysis')}</h3>
+                        <div style="background: var(--surface2); padding: 15px; border-radius: 8px; line-height: 1.8; font-size: 0.85rem; text-align: justify;">
+                            ${this.getPersonalitySummary(scores).replace(/\n/g, '<br>')}
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 8px; margin-top: 15px;">
+                        <button class="btn btn-gold" style="flex: 1;" id="btn-home-result">${this.t('backHome')}</button>
+                        <button class="btn btn-ghost" style="flex: 1;" id="btn-history-result">${this.t('viewHistory')}</button>
+                    </div>
+                `;
+            } else {
+                const anx = result.anxiety;
+                contentHtml = `
+                    <div class="header">
+                        <div>
+                            <h2>${this.t('resultTitle')}</h2>
+                            <div class="subtitle">${this.t('resultSub')}</div>
+                        </div>
+                    </div>
+                    <div class="card text-center" style="margin-bottom: 15px;">
+                        <h3 style="color: var(--gold); margin-bottom: 5px;">${this.t('overallIndex')}</h3>
+                        <div style="font-size: 3rem; font-weight: bold; color: var(--gold); margin: 10px 0;">${Math.round(anx.percentage)}%</div>
+                        <div style="color: var(--muted); font-size: 0.8rem;">${this.t('rawScore')}: ${anx.total} / ${anx.maximum}</div>
+                        <div class="progress-container" style="margin-top: 15px;">
+                            <div class="progress-bar" style="width: ${anx.percentage}%;"></div>
+                        </div>
+                        <p style="margin-top:12px; color:var(--warning);">${this.t('resultDisclaimer')}</p>
+                    </div>
+                    <div class="card">
+                        <h3 style="text-align: right; margin-bottom: 10px;">${this.t('personalAnalysis')}</h3>
+                        <div style="background: var(--surface2); padding: 15px; border-radius: 8px; line-height: 1.8; font-size: 0.85rem; text-align: justify;">
+                            ${this.getAnxietySummary(anx.percentage).replace(/\n/g, '<br>')}
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 8px; margin-top: 15px;">
+                        <button class="btn btn-gold" style="flex: 1;" id="btn-home-result">${this.t('backHome')}</button>
+                        <button class="btn btn-ghost" style="flex: 1;" id="btn-history-result">${this.t('viewHistory')}</button>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = contentHtml;
+
+            document.getElementById('btn-home-result').addEventListener('click', () => {
+                this.state.currentTest = null;
+                this.render();
+            });
+            document.getElementById('btn-history-result').addEventListener('click', () => {
+                this.state.currentTest = null;
+                this.showHistory();
+            });
+        },
+
+        // ==========================================
+        // خلاصه‌ها (Summary) - ساده شده برای هر دو زبان
+        // ==========================================
+        getPersonalitySummary: function(scores) {
+            const isFa = this.state.lang === 'fa';
+            const sorted = Object.entries(scores).sort((a,b) => b[1] - a[1]);
+            const top = sorted[0];
+            const low = sorted[sorted.length - 1];
+            let parts = [];
+            
+            if (isFa) {
+                parts.push(`بر اساس پاسخ‌های شما، برجسته‌ترین بُعد شخصیتی شما «${top[0]}» با امتیاز ${Math.round(top[1])}٪ و کم‌ترین امتیاز مربوط به «${low[0]}» با ${Math.round(low[1])}٪ است.`);
+                parts.push(`این تحلیل صرفاً توصیفی است، نه تشخیصی.`);
+            } else {
+                parts.push(`Based on your answers, your most prominent personality trait is "${top[0]}" with a score of ${Math.round(top[1])}%, and the lowest is "${low[0]}" with ${Math.round(low[1])}%.`);
+                parts.push(`This analysis is descriptive only, not diagnostic.`);
+            }
+            return parts.join('\n\n');
+        },
+
+        getAnxietySummary: function(pct) {
+            if (this.state.lang === 'fa') {
+                return "امتیاز محاسبه‌شده فقط بازتاب پاسخ‌های ثبت‌شده در همین پرسش‌هاست و به‌تنهایی نشان‌دهنده وجود یا نبود اختلال اضطرابی نیست. پرسش‌های این نسخه ابزار تشخیصی یا پرسشنامه روان‌سنجی اعتبارسنجی‌شده محسوب نمی‌شوند. اگر نگرانی یا ناراحتی شما ادامه‌دار است یا بر زندگی روزمره‌تان اثر می‌گذارد، با یک متخصص سلامت روان یا پزشک واجد صلاحیت گفت‌وگو کنید.\\n\\n" + this.t('resultDisclaimer');
+            }
+            return "This score reflects only the answers recorded in these questions. It does not indicate whether an anxiety disorder is present or absent. The questions in this version are not a diagnostic instrument or a validated psychometric questionnaire. If worry or distress persists or affects daily life, consider speaking with a qualified mental health professional or physician.\\n\\n" + this.t('resultDisclaimer');
+        },
+
+        // ==========================================
+        // راهنمای خودیاری و دعوت از دوستان
+        // ==========================================
+        showRoadmap: function() {
+            const overlay = document.createElement('div');
+            overlay.className = 'modal-overlay';
+            overlay.innerHTML = `
+                <div class="modal-content text-right">
+                    <h3 class="text-center" style="margin-bottom: 15px;">راهنمای خودیاری</h3>
+                    <button class="btn btn-gold" id="btn-roadmap-personality">خودشناسی و شخصیت</button>
+                    <button class="btn btn-primary" id="btn-roadmap-anxiety">اضطراب</button>
+                    <button class="btn btn-ghost" id="btn-roadmap-close">بستن</button>
+                </div>
+            `;
+            document.body.appendChild(overlay);
+            document.getElementById('btn-roadmap-personality').addEventListener('click', () => {
+                overlay.remove();
+                this.showRoadmapArticle('personality');
+            });
+            document.getElementById('btn-roadmap-anxiety').addEventListener('click', () => {
+                overlay.remove();
+                this.showRoadmapArticle('anxiety');
+            });
+            document.getElementById('btn-roadmap-close').addEventListener('click', () => overlay.remove());
+            overlay.addEventListener('click', (e) => { if (e.target === overlay) overlay.remove(); });
+        },
+
+        showRoadmapArticle: function(type) {
+            const personalityArticle = `
+                <h3>خودشناسی و شخصیت</h3>
+                <p>در دنیایی که سرعت زندگی لحظه‌به‌لحظه بیشتر می‌شود و انسان‌ها به‌طور مداوم با اطلاعات، مسئولیت‌ها، نقش‌های اجتماعی و فشارهای بیرونی درگیر هستند، یکی از مهم‌ترین سؤالاتی که کمتر به آن پاسخ داده می‌شود این است: «من واقعاً که هستم؟» بسیاری از افراد در طول زندگی به دنبال موفقیت، ثروت، جایگاه اجتماعی یا رضایت دیگران هستند، بی‌آنکه لحظه‌ای بایستند و خودِ واقعی‌شان را بشناسند. در نتیجه، ممکن است سال‌ها در مسیرهایی حرکت کنند که هیچ ارتباطی با شخصیت، علاقه یا ارزش‌های درونی‌شان ندارند. از همین‌جاست که بحران‌های هویتی، احساس پوچی، نارضایتی درونی و اضطراب‌های مزمن شکل می‌گیرد.</p>
+                <p>در این مقاله خودشناسی ما قدم‌به‌قدم وارد دنیای درون انسان می‌شویم. با تعریف دقیق خودشناسی شروع می‌کنیم.</p>
+                <h3>خودشناسی چیست؟</h3>
+                <p>خودشناسی یعنی شناخت دقیق و بدون فیلتر از منِ واقعی. در واقع، وقتی فردی خود را می‌شناسد، می‌داند که چه کسی است، چه می‌خواهد، چرا برخی کارها را انجام می‌دهد و چه چیزهایی برایش اهمیت دارد. برخلاف تصور عمومی، خودشناسی فقط شناخت نقاط ضعف یا قوت نیست، بلکه آگاهی از تمامی جنبه‌های وجودی فرد است؛ چه مثبت، چه منفی.</p>
+                <p>یکی از مهم‌ترین ثمرات خودشناسی، پیدا کردن معنای زندگی است. وقتی فرد خودش را می‌شناسد، بهتر می‌تواند بفهمد چه چیزی برایش اهمیت دارد، چه چیزی به او انگیزه می‌دهد، و چه مسیری را باید انتخاب کند.</p>
+                <p>در روایات اسلامی، اهمیت خودشناسی تا حدی است که امام علی (ع) می‌فرمایند: “مَن عَرَفَ نَفسَهُ فَقَد عَرَفَ رَبَّهُ”، یعنی کسی که خود را بشناسد، پروردگارش را شناخته است.</p>
+                <h3>خودشناسی چه تأثیری در زندگی فردی دارد؟</h3>
+                <p>خودشناسی یکی از بنیادی‌ترین عوامل رشد فردی و موفقیت در زندگی است. شناخت دقیق از خود می‌تواند تأثیرات بسیار گسترده‌ای در ابعاد مختلف زندگی فردی، اجتماعی، شغلی و حتی روحی و معنوی داشته باشد.</p>
+                <p>به برخی از مهم‌ترین تأثیرات خودشناسی در زندگی فردی اشاره می‌کنم:</p>
+                <ul>
+                    <li>تصمیم‌گیری آگاهانه‌تر</li>
+                    <li>افزایش اعتماد به نفس</li>
+                    <li>مدیریت بهتر احساسات</li>
+                    <li>ایجاد روابط سالم‌تر</li>
+                    <li>رسیدن به معنا و هدف در زندگی</li>
+                </ul>
+            `;
+
+            const anxietyArticle = `
+                <h3>اضطراب چیست؟</h3>
+                <p>اضطراب می‌تواند با نگرانی، تنش یا احساس ناآرامی همراه باشد. تجربه گاه‌به‌گاه این احساسات بخشی از زندگی است؛ اما اگر پایدار شوند یا فعالیت‌های روزمره را دشوار کنند، گفت‌وگو با متخصص سلامت روان می‌تواند کمک‌کننده باشد.</p>
+                <h3>چه کارهایی ممکن است کمک‌کننده باشند؟</h3>
+                <ul>
+                    <li>داشتن برنامه خواب منظم و کافی</li>
+                    <li>فعالیت بدنی متناسب با شرایط و علاقه فرد</li>
+                    <li>تقسیم کارهای دشوار به گام‌های کوچک‌تر</li>
+                    <li>صحبت با فرد قابل اعتماد و درخواست حمایت</li>
+                    <li>تمرین تنفس آرام یا توجه‌آگاهی، در صورتی که برای فرد راحت باشد</li>
+                </ul>
+                <h3>چه زمانی از متخصص کمک بگیریم؟</h3>
+                <p>اگر نگرانی یا تنش ادامه‌دار است، باعث اختلال در درس، کار، خواب یا روابط می‌شود، یا مدیریت آن دشوار شده است، بهتر است با پزشک یا متخصص سلامت روان واجد صلاحیت مشورت کنید.</p>
+                <p style="color:var(--warning); margin-top:12px;">این مطالب اطلاعات عمومی هستند و جایگزین ارزیابی یا درمان تخصصی نیستند. از شروع، قطع یا تغییر دارو و مصرف مکمل یا فرآورده گیاهی برای مدیریت اضطراب بدون مشورت متخصص خودداری کنید.</p>
+            `;
+
+            const title = type === 'personality' ? 'خودشناسی و شخصیت' : 'اضطراب';
+            const article = type === 'personality' ? personalityArticle : anxietyArticle;
+            const overlay = document.createElement('div');
+            overlay.className = 'modal-overlay';
+            overlay.innerHTML = `
+                <div class="modal-content text-right" style="max-width:650px; max-height:90vh;">
+                    <div class="header"><h2>${title}</h2></div>
+                    <div style="font-size:0.9rem; line-height:2; text-align:justify; color:var(--text);">${article}</div>
+                    <button class="btn btn-gold" id="btn-article-close" style="margin-top:15px;">بازگشت</button>
+                </div>
+            `;
+            document.body.appendChild(overlay);
+            document.getElementById('btn-article-close').addEventListener('click', () => {
+                overlay.remove();
+                this.showRoadmap();
+            });
+            overlay.addEventListener('click', (e) => { if (e.target === overlay) { overlay.remove(); this.showRoadmap(); } });
+        },
+
+        // ==========================================
+        // مودال‌ها
+        // ==========================================
+        showModal: function(type) {
+            const overlay = document.createElement('div');
+            overlay.className = 'modal-overlay';
+            let title, content;
+            
+            if (type === 'consultation') {
+                title = this.t('consultationTitle');
+                content = this.t('consultationText');
+            } else if (type === 'about') {
+                title = this.t('aboutTitle');
+                content = this.t('aboutText');
+            } else if (type === 'contact') {
+                title = this.t('contactTitle');
+                content = this.t('contactText');
+            } else if (type === 'privacy') {
+                title = this.t('privacyTitle');
+                content = `<p>${this.t('privacyBody')}</p>`;
+            } else if (type === 'invite') {
+                title = this.t('menuInvite');
+                content = `<div style="direction:ltr; text-align:center; word-break:break-all; color:var(--gold);">https://tahaalizadeh266-create.github.io/RAVANBEEN4/</div>`;
+            }
+
+            overlay.innerHTML = `
+                <div class="modal-content text-right">
+                    <div class="text-center" style="font-size: 2rem; color: var(--gold); margin-bottom: 10px;">◈</div>
+                    <h3 class="text-center" style="margin-bottom: 15px;">${title}</h3>
+                    <div style="font-size: 0.85rem; line-height: 1.8; margin-bottom: 15px;">
+                        ${content}
+                    </div>
+                    ${type === 'invite' ? '<button class="btn btn-primary" id="btn-send-invite">ارسال</button>' : ''}
+                    <button class="btn btn-gold" id="btn-close-modal">${this.t('close')}</button>
+                </div>
+            `;
+            document.body.appendChild(overlay);
+            if (type === 'invite') {
+                document.getElementById('btn-send-invite').addEventListener('click', async () => {
+                    const shareData = {
+                        title: 'روان‌بین',
+                        text: 'برای استفاده از سامانه روان‌بین از این لینک دیدن کنید:',
+                        url: 'https://tahaalizadeh266-create.github.io/RAVANBEEN4/'
+                    };
+                    try {
+                        if (navigator.share) {
+                            await navigator.share(shareData);
+                        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+                            await navigator.clipboard.writeText(shareData.url);
+                            alert('لینک برنامه کپی شد؛ می‌توانید آن را برای دوستانتان ارسال کنید.');
+                        } else {
+                            window.prompt('لینک را کپی کنید:', shareData.url);
+                        }
+                    } catch (error) {
+                        if (error.name !== 'AbortError') {
+                            window.prompt('لینک را کپی کنید:', shareData.url);
+                        }
+                    }
+                });
+            }
+            document.getElementById('btn-close-modal').addEventListener('click', () => overlay.remove());
+            overlay.addEventListener('click', (e) => { if(e.target === overlay) overlay.remove(); });
+        },
+
+        showHistory: function() {
+            const results = DB.getUserResults(this.state.user.id);
+            let rows = '';
+            if (results.length === 0) {
+                rows = `<p class="text-center" style="color: var(--muted); font-size: 0.85rem;">${this.t('noHistory')}</p>`;
+            } else {
+                results.forEach(r => {
+                    const date = new Date(r.createdAt).toLocaleDateString(this.state.lang === 'fa' ? 'fa-IR' : 'en-US');
+                    let name, scoreText;
+                    if (r.testType === 'personality') {
+                        name = this.state.lang === 'fa' ? 'خودشناسی / Big Five' : 'Personality / Big Five';
+                        try {
+                            const data = JSON.parse(r.resultJson);
+                            const avg = Object.values(data.scores).reduce((a,b)=>a+b,0) / 5;
+                            scoreText = `${this.state.lang === 'fa' ? 'میانگین' : 'Avg'}: ${Math.round(avg)}%`;
+                        } catch(e) { scoreText = `${Math.round(r.score)}%`; }
+                    } else {
+                        name = this.state.lang === 'fa' ? 'خودارزیابی نشانه‌های اضطراب' : 'Anxiety Self-Assessment';
+                        scoreText = `${Math.round(r.score)}%`;
+                    }
+                    rows += `
+                        <div style="background: var(--surface2); padding: 10px; border-radius: 8px; margin-bottom: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem;">
+                            <div style="color: var(--muted);">${date}</div>
+                            <div style="font-weight: bold;">${name}</div>
+                            <div style="color: var(--gold); font-weight: bold;">${scoreText}</div>
+                        </div>
+                    `;
+                });
+            }
+
+            const overlay = document.createElement('div');
+            overlay.className = 'modal-overlay';
+            overlay.innerHTML = `
+                <div class="modal-content text-right">
+                    <h3 class="text-center" style="margin-bottom: 15px;">${this.t('historyTitle')}</h3>
+                    <div style="max-height: 50vh; overflow-y: auto; margin-bottom: 15px;">
+                        ${rows}
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn btn-gold" style="flex: 1;" id="btn-close-history">${this.t('close')}</button>
+                        <button class="btn btn-danger" style="flex: 1;" id="btn-delete-history">${this.t('deleteHistory')}</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(overlay);
+            document.getElementById('btn-close-history').addEventListener('click', () => overlay.remove());
+            document.getElementById('btn-delete-history').addEventListener('click', () => {
+                if(confirm(this.t('alertDeleteHistory'))) {
+                    DB.deleteUserHistory(this.state.user.id);
+                    overlay.remove();
+                    this.showHistory();
+                }
+            });
+            overlay.addEventListener('click', (e) => { if(e.target === overlay) overlay.remove(); });
+        },
+
+        showSettings: function() {
+            const currentTheme = this.state.theme;
+            const currentLang = this.state.lang;
+            const user = this.state.user;
+
+            const overlay = document.createElement('div');
+            overlay.className = 'modal-overlay';
+            overlay.innerHTML = `
+                <div class="modal-content text-right">
+                    <h3 class="text-center" style="margin-bottom: 15px;">${this.t('settingsTitle')}</h3>
+                    
+                    <div style="background: var(--surface2); padding: 15px; border-radius: 8px; margin-bottom: 15px; font-size: 0.85rem;">
+                        <div style="margin-bottom: 8px;"><strong>${this.t('firstName')}:</strong> ${escapeHTML(user.firstName)}</div>
+                        <div style="margin-bottom: 8px;"><strong>${this.t('lastName')}:</strong> ${escapeHTML(user.lastName)}</div>
+                        <div><strong>${this.t('phone')}:</strong> ${escapeHTML(user.phone)}</div>
+                    </div>
+
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: bold; font-size: 0.85rem;">${this.t('themeLabel')}</label>
+                        <div style="display: flex; gap: 10px;">
+                            <label style="display: flex; align-items: center; font-size: 0.85rem;">
+                                <input type="radio" name="theme_radio" value="dark" ${currentTheme === 'dark' ? 'checked' : ''} style="margin-left: 5px; accent-color: var(--gold);"> ${this.t('themeDark')}
+                            </label>
+                            <label style="display: flex; align-items: center; font-size: 0.85rem;">
+                                <input type="radio" name="theme_radio" value="light" ${currentTheme === 'light' ? 'checked' : ''} style="margin-left: 5px; accent-color: var(--gold);"> ${this.t('themeLight')}
+                            </label>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 20px;">
+                        <label style="display: block; margin-bottom: 8px; font-weight: bold; font-size: 0.85rem;">${this.t('langLabel')}</label>
+                        <div style="display: flex; gap: 10px;">
+                            <label style="display: flex; align-items: center; font-size: 0.85rem;">
+                                <input type="radio" name="lang_radio" value="fa" ${currentLang === 'fa' ? 'checked' : ''} style="margin-left: 5px; accent-color: var(--gold);"> ${this.t('langFa')}
+                            </label>
+                            <label style="display: flex; align-items: center; font-size: 0.85rem;">
+                                <input type="radio" name="lang_radio" value="en" ${currentLang === 'en' ? 'checked' : ''} style="margin-left: 5px; accent-color: var(--gold);"> ${this.t('langEn')}
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="confirm-area" style="display: none; background: var(--surface3); padding: 10px; border-radius: 8px; margin-bottom: 15px; text-align: center;">
+                        <p style="color: var(--text); font-size: 0.8rem; margin-bottom: 10px;">${this.t('confirmBtn')}?</p>
+                        <div style="display: flex; gap: 8px;">
+                            <button class="btn btn-gold" style="flex:1; padding: 6px; font-size: 0.8rem;" id="btn-confirm-yes">${this.t('confirmBtn')}</button>
+                            <button class="btn btn-ghost" style="flex:1; padding: 6px; font-size: 0.8rem;" id="btn-confirm-no">${this.t('cancelBtn')}</button>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button class="btn btn-primary" style="flex: 1; padding: 8px; font-size: 0.85rem;" id="btn-save-settings">${this.t('saveSettings')}</button>
+                        <button class="btn btn-danger" style="flex: 1; padding: 8px; font-size: 0.85rem;" id="btn-logout-settings">${this.t('logoutBtn')}</button>
+                    </div>
+                    <button class="btn btn-danger" style="margin-top: 8px;" id="btn-delete-all-data">${this.t('deleteAllData')}</button>
+                    <button class="btn btn-ghost" style="margin-top: 4px; padding: 6px; font-size: 0.8rem;" id="btn-settings-privacy">${this.t('privacyButton')}</button>
+                    <button class="btn btn-ghost" style="margin-top: 4px; padding: 6px; font-size: 0.8rem;" id="btn-close-settings">${this.t('close')}</button>
+                </div>
+            `;
+            document.body.appendChild(overlay);
+
+            const confirmArea = document.getElementById('confirm-area');
+            let pendingAction = null;
+
+            const showConfirm = (actionCallback) => {
+                confirmArea.style.display = 'block';
+                pendingAction = actionCallback;
+            };
+
+            document.getElementById('btn-confirm-yes').addEventListener('click', () => {
+                if (pendingAction) pendingAction();
+                confirmArea.style.display = 'none';
+                pendingAction = null;
+            });
+
+            document.getElementById('btn-confirm-no').addEventListener('click', () => {
+                confirmArea.style.display = 'none';
+                pendingAction = null;
+            });
+
+            document.getElementById('btn-save-settings').addEventListener('click', () => {
+                const selectedTheme = document.querySelector('input[name="theme_radio"]:checked').value;
+                const selectedLang = document.querySelector('input[name="lang_radio"]:checked').value;
+
+                if (selectedTheme !== currentTheme || selectedLang !== currentLang) {
+                    showConfirm(() => {
+                        DB.setTheme(selectedTheme);
+                        DB.setLang(selectedLang);
+                        this.state.theme = selectedTheme;
+                        this.state.lang = selectedLang;
+                        overlay.remove();
+                        this.render();
+                    });
+                } else {
+                    alert(this.state.lang === 'fa' ? 'تغییری ایجاد نشده است.' : 'No changes have been made.');
+                }
+            });
+
+            document.getElementById('btn-logout-settings').addEventListener('click', () => {
+                showConfirm(() => {
+                    // خروج واقعی از حساب: نشست فعال پاک می‌شود و فرم ورود/ثبت‌نام دوباره نمایش داده می‌شود.
+                    DB.clearCurrentUser();
+                    this.state.user = null;
+                    this.state.currentTest = null;
+                    this.state.questions = [];
+                    this.state.answers = {};
+                    overlay.remove();
+                    this.render();
+                });
+            });
+
+            document.getElementById('btn-delete-all-data').addEventListener('click', () => {
+                if (confirm(this.t('deleteAllConfirm'))) {
+                    const ok = DB.deleteAllData();
+                    if (ok) {
+                        this.state.user = null;
+                        this.state.currentTest = null;
+                        this.state.questions = [];
+                        this.state.answers = {};
+                        this.state.lang = 'fa';
+                        this.state.theme = 'dark';
+                        overlay.remove();
+                        alert(this.t('dataDeleted'));
+                        this.render();
+                    } else {
+                        alert(this.state.lang === 'fa' ? 'حذف کامل اطلاعات انجام نشد.' : 'Could not delete all data.');
+                    }
+                }
+            });
+            document.getElementById('btn-settings-privacy').addEventListener('click', () => this.showModal('privacy'));
+            document.getElementById('btn-close-settings').addEventListener('click', () => overlay.remove());
+            overlay.addEventListener('click', (e) => { if(e.target === overlay) overlay.remove(); });
+        }
+    };
+
+    // ==========================================
+    // راه‌اندازی اولیه
+    // ==========================================
+    window.onload = function() {
+        // فقط نشست فعال بازیابی می‌شود؛ پس از خروج، فرم ورود/ثبت‌نام نمایش داده خواهد شد.
+        const savedUser = DB.getCurrentUser();
+        if (savedUser) {
+            App.state.user = savedUser;
+        }
+        // اعمال تم ذخیره شده
+        if (DB.getTheme() === 'light') document.body.classList.add('light-theme');
+        
+        App.render();
+    };
+</script>
+</body>
+</html>
